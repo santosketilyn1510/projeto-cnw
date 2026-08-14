@@ -163,3 +163,117 @@ body {
     font-size: 16px;
     margin: 8px 0;
 }
+
+
+
+
+@media (max-width: 768px) {
+
+    .banner-conteudo img {
+        height: 400px;
+    }
+
+    .texto-banner {
+        left: 50%;
+        width: 100%;
+    }
+
+    .texto-banner h1 {
+        font-size: 4em;
+    }
+
+    .texto-banner p {
+        font-size: 3em;
+    }
+
+
+
+    .linha-gradiente {
+        width: 85%;
+        height: 5px;
+        margin: 30px auto;
+    }
+
+
+
+    .sobre-mim {
+        flex-direction: column;
+        gap: 40px;
+        padding: 50px 8%;
+        text-align: center;
+    }
+
+    .musica {
+        width: 100%;
+    }
+
+    .sobre-mim-conteudo {
+        width: 100%;
+    }
+
+    .sobre-mim-conteudo h2 {
+        font-size: 38px;
+    }
+
+    .sobre-mim-conteudo h3 {
+        font-size: 22px;
+    }
+
+    .sobre-mim-conteudo p {
+        font-size: 16px;
+    }
+
+
+    .hobbies {
+        padding: 50px 6%;
+    }
+
+    .hobbies-caixa {
+        padding: 50px 20px;
+        border-radius: 20px;
+    }
+
+    .hobbies-conteudo h2 {
+        font-size: 38px;
+    }
+
+    .hobbies-conteudo h3 {
+        font-size: 22px;
+    }
+
+    .hobbies-conteudo p {
+        font-size: 16px;
+    }
+
+    .hobbies-imagens {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .hobbies-imagens img {
+        width: 100%;
+        height: 250px;
+    }
+
+
+    .mural {
+        padding: 40px 5%;
+    }
+
+    .mural img {
+        max-width: 100%;
+    }
+
+    .footer {
+        padding: 40px 20px 25px;
+    }
+
+    .footer-conteudo h2 {
+        font-size: 35px;
+    }
+
+    .footer-conteudo p {
+        font-size: 14px;
+    }
+}
