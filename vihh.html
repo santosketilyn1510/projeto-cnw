@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="vih.css">
+    <title>Vihh</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf7fc;
+            color: #302638;
+        }
+
+        /* =========================
+       MENU
+    ========================= */
+
+        .menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+
+            padding: 0 30px;
+
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            background: #946fcf;
+            z-index: 1000;
+
+            box-shadow: 0 3px 15px rgba(100, 60, 130, 0.15);
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: #eadcff;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+       CONTEÚDO
+    ========================= */
+
+        .conteudo {
+            min-height: 100vh;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+
+        /* =========================
+       INTRODUÇÃO
+    ========================= */
+
+        .introducao {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+
+        .introducao-texto {
+            flex: 1;
+        }
+
+        .introducao-texto h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #946fcf;
+        }
+
+        .introducao-texto p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #6f6478;
+            margin-bottom: 25px;
+        }
+
+        .introducao-imagem {
+            flex: 1;
+        }
+
+        .introducao-imagem img {
+            width: 100%;
+            max-width: 480px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(120, 80, 150, 0.2);
+        }
+
+        /* =========================
+       TÍTULOS
+    ========================= */
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 38px;
+            color: #946fcf;
+            margin-bottom: 10px;
+        }
+
+        .titulo-secao p {
+            color: #817587;
+            font-size: 16px;
+        }
+
+        /* =========================
+       HOBBIES / DISCOS
+    ========================= */
+
+        .hobbies {
+            margin-bottom: 120px;
+        }
+
+        .cards {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .card {
+            position: relative;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+            overflow: hidden;
+
+            background: #111;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.25),
+                inset 0 0 0 8px #181818,
+                inset 0 0 0 12px #292929;
+
+            transition: 0.4s ease;
+
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+
+            box-shadow:
+                0 15px 35px rgba(100, 60, 130, 0.35),
+                inset 0 0 0 8px #181818,
+                inset 0 0 0 12px #333;
+        }
+
+        .card-imagem {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            inset: 0;
+
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .card-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+
+            transition: 0.5s ease;
+        }
+
+        .card:hover .card-imagem img {
+            transform: scale(1.08);
+        }
+
+        .card-conteudo {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 25px;
+
+            display: flex;
+            justify-content: center;
+
+            z-index: 5;
+        }
+
+        .card-conteudo button {
+            padding: 12px 28px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: white;
+            color: #946fcf;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+        .card-conteudo button:hover {
+            background: #b86bec;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Centro do disco */
+
+        .card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 35px;
+            height: 35px;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background: #a772b8;
+            border: 4px solid #c89de0;
+
+            z-index: 4;
+
+            pointer-events: none;
+        }
+
+        /* Brilho */
+
+        .card::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            border-radius: 50%;
+
+            background: linear-gradient(135deg,
+                    rgba(217, 173, 235, 0.45),
+                    transparent 35%,
+                    transparent 70%,
+                    rgba(206, 144, 235, 0.4));
+
+            pointer-events: none;
+        }
+
+        /* =========================
+       MODAL
+    ========================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(38, 25, 48, 0.75);
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 2000;
+
+            padding: 20px;
+        }
+
+        .modal.ativa {
+            display: flex;
+        }
+
+        .modal-disco {
+            position: relative;
+
+            width: 420px;
+            height: 420px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(circle,
+                    #b57ac9 0%,
+                    #8d62a9 8%,
+                    #29202f 9%,
+                    #17131b 35%,
+                    #29202f 36%,
+                    #17131b 60%,
+                    #29202f 61%,
+                    #17131b 100%);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 8px #0c0a0e,
+                inset 0 0 0 12px #3b2c43;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            animation: aparecerDisco 0.4s ease;
+        }
+
+        @keyframes aparecerDisco {
+            from {
+                opacity: 0;
+                transform: scale(0.7) rotate(-10deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .modal-conteudo {
+            width: 240px;
+            height: 240px;
+
+            border-radius: 50%;
+
+            background: #f8f1fc;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 35px;
+
+            box-shadow:
+                0 0 0 7px #c89de0,
+                0 0 0 11px #6e4b7c;
+        }
+
+        .modal-conteudo h2 {
+            color: #946fcf;
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        .modal-conteudo p {
+            color: #5f5367;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .fechar {
+            position: absolute;
+
+            top: 20px;
+            right: 35px;
+
+            width: 40px;
+            height: 40px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: #f8f1fc;
+            color: #946fcf;
+
+            font-size: 22px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            z-index: 10;
+        }
+
+        .fechar:hover {
+            background: #946fcf;
+            color: white;
+        }
+
+        /* =========================
+       COISA QUE ME REPRESENTA
+    ========================= */
+
+        .representa {
+            margin-bottom: 120px;
+        }
+
+        .musica {
+            max-width: 850px;
+            margin: auto;
+
+            padding: 35px;
+
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            background: #eee4f5;
+
+            border-radius: 25px;
+
+            box-shadow: 0 10px 30px rgba(120, 80, 150, 0.12);
+        }
+
+        .musica-imagem {
+            width: 180px;
+            height: 180px;
+
+            flex-shrink: 0;
+
+            border-radius: 20px;
+            object-fit: cover;
+        }
+
+        .musica-texto h3 {
+            color: #946fcf;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .musica-texto p {
+            color: #665b6c;
+            line-height: 1.7;
+        }
+
+        /* =========================
+       ESTÉTICA / PINTEREST
+    ========================= */
+
+        .estetica {
+            margin-bottom: 120px;
+        }
+
+        .galeria {
+            columns: 4 220px;
+            column-gap: 18px;
+        }
+
+        .foto {
+            position: relative;
+
+            width: 100%;
+
+            margin-bottom: 18px;
+
+            break-inside: avoid;
+
+            overflow: hidden;
+
+            border-radius: 18px;
+
+            cursor: pointer;
+
+            box-shadow: 0 8px 20px rgba(90, 60, 100, 0.12);
+        }
+
+        .foto img {
+            width: 100%;
+            height: auto;
+
+            display: block;
+
+            transition: 0.5s ease;
+        }
+
+        .foto:hover img {
+            transform: scale(1.06);
+            filter: brightness(0.7);
+        }
+
+        .foto-legenda {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            padding: 20px 15px;
+
+            color: white;
+            font-weight: bold;
+
+            background: linear-gradient(transparent,
+                    rgba(60, 35, 70, 0.8));
+
+            opacity: 0;
+
+            transition: 0.3s ease;
+        }
+
+        .foto:hover .foto-legenda {
+            opacity: 1;
+        }
+
+        /* =========================
+   GRUPO + INSPIRAÇÕES
+========================= */
+
+        .cards-texto {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .card-texto {
+            flex: 1;
+            max-width: 500px;
+
+            padding: 35px;
+
+            background: #eee4f5;
+
+            border-radius: 25px;
+
+            border: 2px solid #d9c1e7;
+
+            box-shadow: 0 10px 25px rgba(120, 80, 150, 0.12);
+
+            transition: 0.3s ease;
+        }
+
+        .card-texto:hover {
+            transform: translateY(-7px);
+
+            box-shadow: 0 15px 30px rgba(120, 80, 150, 0.2);
+        }
+
+        .card-texto h3 {
+            color: #946fcf;
+
+            font-size: 25px;
+
+            margin-bottom: 15px;
+        }
+
+        .card-texto p {
+            color: #665b6c;
+
+            line-height: 1.7;
+
+            font-size: 16px;
+        }
+
+
+        /* RESPONSIVO */
+
+        @media (max-width: 768px) {
+
+            .cards-texto {
+                flex-direction: column;
+            }
+
+            .card-texto {
+                max-width: 100%;
+            }
+
+        }
+
+        /* =========================
+       FOOTER
+    ========================= */
+
+        .footer {
+            position: fixed;
+
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+            height: 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #946fcf;
+            color: white;
+
+            z-index: 1000;
+        }
+
+        /* =========================
+       RESPONSIVO
+    ========================= */
+
+        @media (max-width: 768px) {
+
+            .menu {
+                gap: 15px;
+                padding: 0 15px;
+            }
+
+            .menu a {
+                font-size: 13px;
+            }
+
+            .introducao {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .introducao-texto h1 {
+                font-size: 38px;
+            }
+
+            .modal-disco {
+                width: 330px;
+                height: 330px;
+            }
+
+            .modal-conteudo {
+                width: 190px;
+                height: 190px;
+                padding: 25px;
+            }
+
+            .modal-conteudo h2 {
+                font-size: 20px;
+            }
+
+            .modal-conteudo p {
+                font-size: 11px;
+            }
+
+            .musica {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .galeria {
+                columns: 2 150px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <body>
+
+        <!-- MENU -->
+        <nav class="menu">
+            <a href="#inicio">Início</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#representa">Me representa</a>
+            <a href="#estetica">Minha estética</a>
+        </nav>
+
+
+        <main class="conteudo">
+
+            <div class="container">
+
+                <!-- =========================
+                 INÍCIO
+            ========================= -->
+
+                <section class="introducao" id="inicio">
+
+                    <div class="introducao-texto">
+
+                        <h1>Oi, Seja bem vinda(o) ao meu cantinho </h1>
+
+                        <p>
+                            Meu nome é Vitoria, tenho 16 anos e estudo no ensino medio na ETEC MCM e meu niver é 24-08.
+                        </p>
+
+                    </div>
+
+                    <div class="introducao-imagem">
+                        <img src="img/vih1.jpeg" alt="Foto da Vih">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                 HOBBIES
+            ========================= -->
+
+                <section class="hobbies" id="hobbies">
+
+                    <div class="titulo-secao">
+
+                        <h2>Meus hobbies</h2>
+
+                        <p>
+                            Algumas coisas que eu gosto de fazer e que
+                            fazem parte do meu dia a dia.
+                        </p>
+
+                    </div>
+
+
+                    <section class="cards">
+
+                        <!-- YAoi -->
+
+                        <div class="card" onclick="abrirModal('yaoi')">
+
+                            <div class="card-imagem">
+
+                                <img src="img/bl.jpeg" alt="Yaoi">
+
+                            </div>
+
+                            <div class="card-conteudo">
+
+                                <button>Yaoi</button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BRECHÓ -->
+
+                        <div class="card" onclick="abrirModal('brecho')">
+
+                            <div class="card-imagem">
+
+                                <img src="img/brecho.jpeg" alt="Brechó">
+
+                            </div>
+
+                            <div class="card-conteudo">
+
+                                <button>Brechó</button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MÚSICA -->
+
+                        <div class="card" onclick="abrirModal('musica')">
+
+                            <div class="card-imagem">
+
+                                <img src="img/music.jpeg" alt="Música">
+
+                            </div>
+
+                            <div class="card-conteudo">
+
+                                <button>Música</button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================
+                 COISA QUE ME REPRESENTA
+            ========================= -->
+
+                <section class="representa" id="representa">
+
+                    <div class="titulo-secao">
+
+                        <h2>Musa</h2>
+
+                    </div>
+
+
+                    <div class="musica">
+
+                        <!-- Troque pela capa da música -->
+
+                        <img class="musica-imagem" src="img/nandinha.jpeg" alt="Capa da música">
+
+
+                        <div class="musica-texto">
+
+                            <h3>Pontos de aura</h3>
+
+                            <p>
+                                Esta música representa muito a minha vivencia, de sempre ter autoconfiança e amor
+                                próprio. A força e autoestima que mulheres tem que ter e é algo que eu vivo e admiro.
+                            </p>
+
+                            <p>NandaTsunami</p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                 ESTÉTICA + PEQUENAS COISAS
+            ========================= -->
+
+                <section class="estetica" id="estetica">
+
+                    <div class="titulo-secao">
+
+                        <h2>Minha estética & pequenas coisas que amo</h2>
+
+                    </div>
+
+
+                    <div class="galeria">
+
+
+                        <div class="foto">
+
+                            <img src="img/yh.jpeg" alt="Minha estética">
+
+                            <div class="foto-legenda">
+                                Meu anime fav
+                            </div>
+
+                        </div>
+
+
+                        <div class="foto">
+
+                            <img src="img/abraco.jpeg" alt="Brechó">
+
+                            <div class="foto-legenda">
+                                Abraços
+                            </div>
+
+                        </div>
+
+
+                        <div class="foto">
+
+                            <img src="img/kuromi.jpeg" alt="Música">
+
+                            <div class="foto-legenda">
+                                Kuromi
+                            </div>
+
+                        </div>
+
+
+                        <div class="foto">
+
+                            <img src="img/menx.jpeg" alt="Yaoi">
+
+                            <div class="foto-legenda">
+                                Love me
+                            </div>
+
+                        </div>
+
+                        <div class="foto">
+
+                            <img src="img/nanda.jpeg" alt="Descrição">
+
+                            <div class="foto-legenda">
+                                Minha cantora favorita
+                            </div>
+
+                        </div>
+
+                        <div class="foto">
+
+                            <img src="img/sunset.jpeg" alt="Descrição">
+
+                            <div class="foto-legenda">
+                                Sunset
+                            </div>
+
+                        </div>
+
+                        <div class="foto">
+
+                            <img src="img/toco.jpeg" alt="Descrição">
+
+                            <div class="foto-legenda">
+                                meu pet
+                            </div>
+
+                        </div>
+
+                        <div class="foto">
+
+                            <img src="img/onca.jpeg" alt="Descrição">
+
+                            <div class="foto-legenda">
+                                Animal print
+                            </div>
+
+                        </div>
+
+                        <div class="foto">
+
+                            <img src="img/roblox.jpeg" alt="Descrição">
+
+                            <div class="foto-legenda">
+                                Roblox
+                            </div>
+
+                        </div>
+
+                        <div class="foto">
+
+                            <img src="img/tea.jpeg" alt="Descrição">
+
+                            <div class="foto-legenda">
+                                Chá
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+                <!-- =========================
+     GRUPO + INSPIRAÇÕES
+========================= -->
+
+                <section class="cards-texto">
+
+                    <div class="card-texto">
+
+                        <h3>Por que gosto de fazer parte do grupo?</h3>
+
+                        <p>
+                            Eu acho que todas somos bem diferentes mais uma complementa a outra e adoro a diversão e
+                            alegria que nós temos.
+                        </p>
+
+                    </div>
+
+
+                    <div class="card-texto">
+
+                        <h3>Coisas que me inspiram</h3>
+
+                        <p>
+                            A força da minha mãe, o esforço do meu pai, Erika hiltol, a Coccienelle pessoas que
+                            realizaram sonhos que compartilho e conquistas que me fazem refletir aonde eu posso chegar
+                            com meu esforço.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+        <!-- =========================
+         MODAL YAoi
+    ========================= -->
+
+        <div class="modal" id="modal-yaoi">
+
+            <div class="modal-disco">
+
+                <button class="fechar" onclick="fecharModal('yaoi')">
+                    ×
+                </button>
+
+                <div class="modal-conteudo">
+
+                    <h2>Yaoi 💜</h2>
+
+                    <p>
+                        De longe essa é uma paixão e o que eu mais gosto de fazer no tempo livre, muito deles mostram
+                        muito mais que histórias de romace e AMO d+ isso, é uma das coisas que eu não posso viver sem.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+         MODAL BRECHÓ
+    ========================= -->
+
+        <div class="modal" id="modal-brecho">
+
+            <div class="modal-disco">
+
+                <button class="fechar" onclick="fecharModal('brecho')">
+                    ×
+                </button>
+
+                <div class="modal-conteudo">
+
+                    <h2>Brechó 👗</h2>
+
+                    <p>
+                        Eu fique bem gag com o preço e as coisas em Brechós e Bazares e muito melhor doq loja de
+                        departamento e a maior parte de tudo novo que eu tenho vem dai.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+         MODAL MÚSICA
+    ========================= -->
+
+        <div class="modal" id="modal-musica">
+
+            <div class="modal-disco">
+
+                <button class="fechar" onclick="fecharModal('musica')">
+                    ×
+                </button>
+
+                <div class="modal-conteudo">
+
+                    <h2>Música 🎧</h2>
+
+                    <p>
+                        Eu ADORO as musicas principalmente o que elas trazem e o significado por trás, eu
+                        definitivamente não poderia viver sem.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 - Vihh 💜
+
+        </footer>
+
+
+        <!-- =========================
+         JAVASCRIPT DAS MODAIS
+    ========================= -->
+
+        <script>
+
+            function abrirModal(nome) {
+
+                document
+                    .getElementById("modal-" + nome)
+                    .classList.add("ativa");
+
+            }
+
+
+            function fecharModal(nome) {
+
+                document
+                    .getElementById("modal-" + nome)
+                    .classList.remove("ativa");
+
+            }
+
+
+            /* Fecha clicando fora do disco */
+
+            document.querySelectorAll(".modal").forEach(function (modal) {
+
+                modal.addEventListener("click", function (event) {
+
+                    if (event.target === modal) {
+
+                        modal.classList.remove("ativa");
+
+                    }
+
+                });
+
+            });
+
+
+            /* Fecha apertando ESC */
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+
+                    document.querySelectorAll(".modal").forEach(function (modal) {
+
+                        modal.classList.remove("ativa");
+
+                    });
+
+                }
+
+            });
+
+        </script>
+
+    </body>
+</body>
+
+</html>
