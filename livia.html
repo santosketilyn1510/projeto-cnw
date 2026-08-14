@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Um Pouquinho Sobre Mim</title>
+    <link rel="icon" type="image/png" href="flavicon.png">
+
 
     <style>
         * {
@@ -18,8 +20,8 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #dbeafe;
-            color: #172554;
+            background: #092141;
+            color: #1d2657;
             line-height: 1.6;
         }
 
@@ -131,7 +133,7 @@
 
         header {
             background: #1e3a8a;
-            color: white;
+            color: rgb(236, 187, 26);
             text-align: center;
             padding: 40px 20px;
         }
@@ -290,6 +292,27 @@
             padding: 25px;
         }
 
+        .sobre-mim {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+         }
+
+        .foto-perfil {
+            flex-shrink: 0;
+        }
+
+        .foto-perfil img {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .texto-sobre {
+            flex: 1;
+        }
+
         /* CELULAR */
 
         @media (max-width: 600px) {
@@ -314,7 +337,9 @@
             .frase h1 {
                 font-size: 24px;
             }
-        }
+
+        
+    }
     </style>
 </head>
 
@@ -336,11 +361,10 @@
 
     <header>
 
-        <div class="girassol">🌻</div>
+        <div class="girassol"></div>
 
-        <h1>Um Pouquinho Sobre Mim</h1>
+        <h1>Um pouco sobre mim</h1>
 
-        <p>Conheça um pouco mais sobre quem eu sou.</p>
 
         <nav>
             <a href="#quem">Quem sou eu</a>
@@ -348,6 +372,9 @@
             <a href="#favoritos">Favoritos</a>
             <a href="#representa">Minha vibe</a>
             <a href="#inspiracoes">Inspirações</a>
+            <a href="index.html">Início</a>
+
+
         </nav>
 
     </header>
@@ -361,10 +388,17 @@
 
         <section id="quem" class="intro">
 
-            <h2>Quem sou eu?</h2>
+    <h2>Quem sou eu?</h2>
 
-            <div class="linha"></div>
+    <div class="linha"></div>
 
+    <div class="sobre-mim">
+
+        <div class="foto-perfil">
+            <img src="livia.jpeg" alt="Minha foto">
+        </div>
+
+        <div class="texto-sobre">
             <p>
                 Sou uma pessoa criativa, curiosa e que gosta de colocar
                 personalidade nas coisas que faço. Gosto de tecnologia e
@@ -386,8 +420,11 @@
                 memórias e sentimentos ligados a coisas simples,
                 como uma música, uma cena de uma série ou um lugar.
             </p>
+        </div>
 
-        </section>
+    </div>
+
+</section>
 
 
         <!-- HOBBIES -->
@@ -734,19 +771,7 @@
                 </div>
 
 
-                <div class="card">
-
-                    <h3>Catolicismo</h3>
-
-                    <p>
-                        Minha fé também faz parte daquilo que me
-                        inspira. Ela me ajuda a encontrar esperança,
-                        força e significado nos momentos bons e
-                        difíceis da vida.
-                    </p>
-
-                </div>
-
+                
             </div>
 
         </section>
