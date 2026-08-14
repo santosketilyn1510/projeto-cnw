@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+}
+
+.banner-conteudo {
+    position: relative;
+    width: 100%;
+}
+
+.banner-conteudo img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.texto-banner {
+    position: absolute;
+
+    top: 50%;
+    left: 30%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+    color: white;
+}
+
+.texto-banner h1 {
+    font-size: 7em;
+    margin: 0;
+}
+
+.texto-banner p {
+    font-size: 5em;
+}
+
+.cursiva{
+    font-family: "Hurricane", cursive;
+}
+
+
+.linha-gradiente {
+    border: none;
+    height: 7px;
+    background: linear-gradient(80deg, #562c44, #a4576c, #dfa1ae);
+    margin: 40px auto;
+    width: 80%;
+    border-radius: 10px;
+}
+
+.sobre-mim {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20%;
+    padding: 80px 10%;
+    color: white;
+}
+
+.musica {
+    width: 50%;
+}
+
+.sobre-mim-conteudo {
+    width: 50%;
+}
+
+.sobre-mim-conteudo h2 {
+    font-size: 45px;
+    margin-bottom: 5px;
+}
+
+.sobre-mim-conteudo h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.sobre-mim-conteudo p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hobbies {
+    padding: 80px 10%;
+    text-align: center;
+    background-color: black;
+}
+
+.hobbies-caixa {
+    padding: 100px;
+    border-radius: 25px;
+    background: linear-gradient(80deg, #562c44, #a4576c, #dfa1ae);
+}
+
+.hobbies-conteudo {
+    max-width: 960px;
+    margin: 0 auto 40px;
+}
+
+.hobbies-conteudo h2 {
+    font-size: 45px;
+    margin-bottom: 5px;
+}
+
+.hobbies-conteudo h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.hobbies-conteudo p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hobbies-imagens {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.hobbies-imagens img {
+    width: 40%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.mural {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 10%;
+}
+
+.mural img {
+    max-width: 90%;
+    height: auto;
+    display: block;
+}
+
+
+.footer {
+    background: linear-gradient(80deg, #562c44, #a4576c, #dfa1ae);
+    padding: 50px 20px 30px;
+    text-align: center;
+    color: white;
+}
+
+.footer-conteudo h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.footer-conteudo p {
+    font-size: 16px;
+    margin: 8px 0;
+}
