@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pagina</title>
+  <link rel="stylesheet" href="css/luiza.css">
+</head>
+<header class="header">
+  <div class="container">
+    <a href="#cards" class="logo">loiza</a>
+
+    <nav class="nav">
+      <a href="#">Início</a>
+      <a href="#">Sobre</a>
+      <a href="#">Serviços</a>
+      <a href="#">Contato</a>
+    </nav>
+  </div>
+</header>
+<body>
+<main class="main">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>luiza</h1>
+      <p>
+        Meu nome é Luiza, tenho 17 anos, conheça mais sobre mim!
+      </p>
+      <button class="btn btn-primary" href="#cards" role="button">Link</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="img/fotoavpaulisy.jpg" alt="Imagem principal">
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h2>Card 1</h2>
+      <p>Uma pequena descrição sobre este conteúdo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card 2</h2>
+      <p>Uma pequena descrição sobre este conteúdo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card 3</h2>
+      <p>Uma pequena descrição sobre este conteúdo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card 4</h2>
+      <p>Uma pequena descrição sobre este conteúdo.</p>
+    </div>
+  </section>
+</main>
+<section class="carousel">
+  <div class="carousel-container">
+
+    <div class="slide active">
+      <img src="img/foto1.jpg" alt="Imagem 1">
+      <div class="slide-content">
+        <h2>Primeiro slide</h2>
+        <p>Uma descrição simples para o primeiro conteúdo.</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="img/fotocomputador.jpg" alt="Imagem 2">
+      <div class="slide-content">
+        <h2>Segundo slide</h2>
+        <p>Uma descrição simples para o segundo conteúdo.</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="img/foto2.webp" alt="Imagem 3">
+      <div class="slide-content">
+        <h2>Terceiro slide</h2>
+        <p>Uma descrição simples para o terceiro conteúdo.</p>
+      </div>
+    </div>
+
+    <button class="prev" onclick="mudarSlide(-1)">❮</button>
+    <button class="next" onclick="mudarSlide(1)">❯</button>
+
+  </div>
+
+  <div class="bolinhas">
+    <span onclick="slideAtual(0)"></span>
+    <span onclick="slideAtual(1)"></span>
+    <span onclick="slideAtual(2)"></span>
+  </div>
+</section>
+
+
+
+  <script>
+  let slide = 0;
+
+  const slides = document.querySelectorAll(".slide");
+  const bolinhas = document.querySelectorAll(".bolinhas span");
+
+  function mostrarSlide(numero) {
+    slides.forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    bolinhas.forEach((item) => {
+      item.style.background = "#ccc";
+    });
+
+    slides[numero].classList.add("active");
+    bolinhas[numero].style.background = "#555";
+  }
+
+  function mudarSlide(direcao) {
+    slide += direcao;
+
+    if (slide >= slides.length) {
+      slide = 0;
+    }
+
+    if (slide < 0) {
+      slide = slides.length - 1;
+    }
+
+    mostrarSlide(slide);
+  }
+
+  function slideAtual(numero) {
+    slide = numero;
+    mostrarSlide(slide);
+  }
+
+  mostrarSlide(0);
+</script>
+
+</body>
+<footer class="footer">
+  <div class="container">
+    <p>
+
+
+
+
+
+      © 2026 MinhaMarca. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+</html>
