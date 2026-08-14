@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Pouquinho Sobre Mim</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #dbeafe;
+            color: #172554;
+            line-height: 1.6;
+        }
+
+        /* FUNDO COM GIRASSÓIS */
+
+        .fundo-girassois {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flor {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #8b5a00 0 18%,
+                    transparent 19%
+                ),
+                repeating-conic-gradient(
+                    from 0deg,
+                    #f4c400 0deg 12deg,
+                    transparent 12deg 30deg
+                );
+
+            animation: movimento 18s linear infinite;
+        }
+
+        .flor1 {
+            top: 12%;
+            left: -60px;
+            animation-duration: 20s;
+        }
+
+        .flor2 {
+            top: 28%;
+            left: -80px;
+            animation-duration: 25s;
+            animation-delay: 4s;
+        }
+
+        .flor3 {
+            top: 45%;
+            left: -70px;
+            animation-duration: 22s;
+            animation-delay: 8s;
+        }
+
+        .flor4 {
+            top: 62%;
+            left: -90px;
+            animation-duration: 27s;
+            animation-delay: 2s;
+        }
+
+        .flor5 {
+            top: 78%;
+            left: -60px;
+            animation-duration: 23s;
+            animation-delay: 6s;
+        }
+
+        .flor6 {
+            top: 90%;
+            left: -80px;
+            animation-duration: 29s;
+            animation-delay: 10s;
+        }
+
+        @keyframes movimento {
+
+            0% {
+                transform: translateX(-80px) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(25vw) rotate(90deg);
+            }
+
+            50% {
+                transform: translateX(50vw) rotate(180deg);
+            }
+
+            75% {
+                transform: translateX(75vw) rotate(270deg);
+            }
+
+            100% {
+                transform: translateX(110vw) rotate(360deg);
+            }
+        }
+
+        /* CONTEÚDO NA FRENTE DOS GIRASSÓIS */
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .girassol {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        /* MENU */
+
+        nav {
+            margin-top: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        /* CONTEÚDO */
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        section {
+            background: white;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 25px;
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+        }
+
+        section h2 {
+            color: #1e40af;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        section p {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 32px;
+        }
+
+        .linha {
+            width: 80px;
+            height: 4px;
+            background: #facc15;
+            margin: 15px auto 25px;
+            border-radius: 5px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.18);
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        /* FAVORITOS */
+
+        .favoritos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .favorito {
+            background: #dbeafe;
+            padding: 18px;
+            border-radius: 15px;
+        }
+
+        .favorito strong {
+            display: block;
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+
+        /* FRASE */
+
+        .frase {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+        }
+
+        .frase h2 {
+            color: #facc15;
+        }
+
+        .frase h1 {
+            margin-bottom: 15px;
+        }
+
+        .frase p {
+            font-size: 20px;
+            font-style: italic;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            section {
+                padding: 25px 20px;
+            }
+
+            section h2 {
+                font-size: 24px;
+            }
+
+            .frase h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GIRASSÓIS DO FUNDO -->
+
+    <div class="fundo-girassois">
+        <span class="flor flor1"></span>
+        <span class="flor flor2"></span>
+        <span class="flor flor3"></span>
+        <span class="flor flor4"></span>
+        <span class="flor flor5"></span>
+        <span class="flor flor6"></span>
+    </div>
+
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <div class="girassol">🌻</div>
+
+        <h1>Um Pouquinho Sobre Mim</h1>
+
+        <p>Conheça um pouco mais sobre quem eu sou.</p>
+
+        <nav>
+            <a href="#quem">Quem sou eu</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#favoritos">Favoritos</a>
+            <a href="#representa">Minha vibe</a>
+            <a href="#inspiracoes">Inspirações</a>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO -->
+
+    <main>
+
+        <!-- QUEM SOU EU -->
+
+        <section id="quem" class="intro">
+
+            <h2>Quem sou eu?</h2>
+
+            <div class="linha"></div>
+
+            <p>
+                Sou uma pessoa criativa, curiosa e que gosta de colocar
+                personalidade nas coisas que faço. Gosto de tecnologia e
+                faço curso de Informática na Etec. Também sou alguém que
+                valoriza muito as amizades e os momentos especiais.
+                Tenho um jeito bastante determinado e, quando quero
+                alguma coisa, gosto de deixar exatamente do jeito que imaginei.
+            </p>
+
+            <p>
+                Tenho uma personalidade que mistura vários gostos.
+                Gosto de música, séries, filmes, histórias, livros,
+                momentos simples e de coisas que possuem algum
+                significado especial para mim.
+            </p>
+
+            <p>
+                Uma curiosidade sobre mim é que consigo criar
+                memórias e sentimentos ligados a coisas simples,
+                como uma música, uma cena de uma série ou um lugar.
+            </p>
+
+        </section>
+
+
+        <!-- HOBBIES -->
+
+        <section id="hobbies">
+
+            <h2>Meus hobbies</h2>
+
+            <div class="linha"></div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Violão</h3>
+
+                    <p>
+                        Gosto de música e tenho interesse em tocar
+                        violão. Apesar de ser bem ruim ainda, me
+                        aventuro às vezes.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Assistir séries</h3>
+
+                    <p>
+                        Gosto de acompanhar histórias, conhecer
+                        personagens e me envolver com diferentes
+                        universos.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Ouvir música</h3>
+
+                    <p>
+                        A música está presente em vários momentos
+                        do meu dia e muitas vezes está ligada
+                        a lembranças importantes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAVORITOS -->
+
+        <section id="favoritos">
+
+            <h2>Meus favoritos</h2>
+
+            <div class="linha"></div>
+
+            <div class="favoritos">
+
+                <div class="favorito">
+                    <strong>Séries</strong>
+                    Grey's Anatomy e B99
+                </div>
+
+                <div class="favorito">
+                    <strong>Filme</strong>
+                    Esposa de Mentirinha
+                </div>
+
+                <div class="favorito">
+                    <strong>Universo</strong>
+                    Senhor dos Anéis
+                </div>
+
+                <div class="favorito">
+                    <strong>Livro</strong>
+                    É Assim que Começa
+                </div>
+
+                <div class="favorito">
+                    <strong>Cor</strong>
+                    Azul
+                </div>
+
+                <div class="favorito">
+                    <strong>Flor</strong>
+                    Girassol
+                </div>
+
+                <div class="favorito">
+                    <strong>Música</strong>
+                    Iris
+                </div>
+
+                <div class="favorito">
+                    <strong>Entretenimento</strong>
+                    Séries, filmes e livros
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PEQUENAS COISAS -->
+
+        <section>
+
+            <h2>Pequenas coisas que amo</h2>
+
+            <div class="linha"></div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Girassóis</h3>
+
+                    <p>
+                        Gosto da beleza e do significado dos
+                        girassóis. Eles lembram luz, alegria
+                        e esperança.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Sorrisos</h3>
+
+                    <p>
+                        Ajudam a nos levar de volta pra "casa",
+                        para lugares felizes onde nos sentimos
+                        confortáveis.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Lembranças</h3>
+
+                    <p>
+                        Amo relembrar momentos felizes da minha
+                        vida através de fotos, vídeos ou conversas.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- O QUE ME REPRESENTA -->
+
+        <section id="representa">
+
+            <h2>Uma coisa que me representa</h2>
+
+            <div class="linha"></div>
+
+            <p>
+                Se eu tivesse que escolher alguma coisa que representa
+                quem eu sou, escolheria a felicidade, pois eu amo estar
+                em ambientes que me deixem ser quem eu sou, onde posso
+                rir, conversar, aproveitar cada momento e estar perto
+                de pessoas que me fazem bem.
+            </p>
+
+            <p>
+                Gosto de transmitir alegria e acredito que são os
+                pequenos momentos que acabam se tornando as melhores
+                lembranças.
+            </p>
+
+        </section>
+
+
+        <!-- COISAS QUE QUERO -->
+
+        <section>
+
+            <h2>Coisas que quero</h2>
+
+            <div class="linha"></div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Comprar uma moto gigante</h3>
+
+                    <p>
+                        Pra eu ir pra praia sempre que eu quiser.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Conhecer lugares novos</h3>
+
+                    <p>
+                        Viajar, conhecer lugares diferentes
+                        e viver novas experiências.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Aprender coisas novas</h3>
+
+                    <p>
+                        Descobrir novos hobbies e experiências
+                        que possam fazer parte da minha vida.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UMA HISTÓRIA -->
+
+        <section>
+
+            <h2>Uma história minha</h2>
+
+            <div class="linha"></div>
+
+            <p>
+                Todo mundo tem uma lembrança que consegue trazer
+                um sorriso imediatamente. Eu, particularmente, gosto
+                de relembrar todas as histórias que já vivi, sejam
+                de amor, amizade, aventura etc. Então, citar uma
+                em específico aqui seria meio difícil.
+            </p>
+
+        </section>
+
+
+        <!-- GRUPO -->
+
+        <section>
+
+            <h2>Por que gosto de fazer parte do grupo?</h2>
+
+            <div class="linha"></div>
+
+            <p>
+                Além de me sentir em casa com as meninas, eu amo cada
+                parte nossa, nossas risadas descontroladas, as falas
+                absurdas da Luiza, nossos jogos e cada nome esquisito
+                de trabalho. Me sinto em paz estando rodeada de pessoas
+                tão incríveis que só têm a acrescentar na minha vida.
+            </p>
+
+            <p>
+                Gosto da sensação de poder contar com pessoas
+                especiais e de criar lembranças que vou levar
+                comigo. Amo vocês demais!
+            </p>
+
+        </section>
+
+
+        <!-- INSPIRAÇÕES -->
+
+        <section id="inspiracoes">
+
+            <h2>Coisas que me inspiram</h2>
+
+            <div class="linha"></div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Minha família</h3>
+
+                    <p>
+                        Minha família é uma das maiores fontes de
+                        inspiração para mim. São as pessoas que fazem
+                        parte da minha história, que me ensinam,
+                        me apoiam e me lembram de onde eu vim.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Metamorfose Ambulante</h3>
+
+                    <p>
+                        "Metamorfose Ambulante", do Raul Seixas,
+                        me inspira porque representa a ideia de estar
+                        sempre mudando, aprendendo e descobrindo quem
+                        eu sou. Me identifico com a liberdade de não
+                        precisar ser sempre a mesma pessoa.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>O mar</h3>
+
+                    <p>
+                        O mar me inspira pela sensação de liberdade,
+                        paz e imensidão que transmite. Gosto da ideia
+                        de que, assim como as ondas, a vida está sempre
+                        em movimento.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Livros</h3>
+
+                    <p>
+                        Os livros me inspiram porque me permitem
+                        conhecer diferentes histórias, pensamentos
+                        e mundos sem precisar sair do lugar.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Catolicismo</h3>
+
+                    <p>
+                        Minha fé também faz parte daquilo que me
+                        inspira. Ela me ajuda a encontrar esperança,
+                        força e significado nos momentos bons e
+                        difíceis da vida.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FRASE -->
+
+        <section class="frase">
+
+            <h2>Uma frase que eu gosto</h2>
+
+            <div class="linha"></div>
+
+            <h1>
+                "Somos o que somos porque fomos o que fomos."
+            </h1>
+
+            <p>
+                Acredito que cada experiência, escolha, erro e momento
+                da nossa vida contribui para quem somos hoje. O passado
+                faz parte da nossa história, mas não precisa definir o
+                nosso futuro. Afinal, estamos sempre mudando, aprendendo
+                e nos transformando.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Feito com carinho por Lívia</p>
+        <p>2026</p>
+        <p>@livia.alvess_</p>
+
+    </footer>
+
+</body>
+</html>
