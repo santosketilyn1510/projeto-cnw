@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kety | Entre Nós</title>
+    <link rel="icon" type="image/png" href="flavicon.png">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(180, 0, 0, 0.08), transparent 25%),
+                radial-gradient(circle at 90% 30%, rgba(180, 0, 0, 0.06), transparent 30%),
+                #080808;
+            color: #eeeeee;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #65070b;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e50914;
+        }
+
+        /* MENU */
+
+        header {
+            width: 100%;
+            padding: 18px 8%;
+            background: rgba(8, 8, 8, 0.94);
+            border-bottom: 1px solid rgba(229, 9, 20, 0.25);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            backdrop-filter: blur(12px);
+        }
+
+        .logo h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: none;
+
+            text-shadow:
+                0 0 10px rgba(229, 9, 20, 0.25);
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            position: relative;
+            color: #888;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+
+            width: 0;
+            height: 2px;
+
+            background: #e50914;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* CAPA */
+
+        .capa {
+            min-height: 700px;
+            padding: 90px 10%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 90px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 75% 50%,
+                    rgba(100, 0, 0, 0.5),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(90, 0, 0, 0.15),
+                    transparent 30%
+                ),
+                #090909;
+        }
+
+        .capa::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            right: -180px;
+            top: 80px;
+
+            background: rgba(229, 9, 20, 0.08);
+
+            filter: blur(100px);
+
+            border-radius: 50%;
+        }
+
+        /* FOTO */
+
+        .foto-principal {
+            width: 330px;
+            height: 430px;
+
+            position: relative;
+
+            border: 1px solid #631016;
+
+            background: #111;
+
+            box-shadow:
+                0 0 25px rgba(229, 9, 20, 0.15),
+                20px 20px 0 rgba(229, 9, 20, 0.05);
+
+            overflow: hidden;
+
+            flex-shrink: 0;
+
+            transition: 0.5s;
+        }
+
+        .foto-principal::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 10px;
+
+            border: 1px solid rgba(229, 9, 20, 0.25);
+
+            z-index: 2;
+
+            pointer-events: none;
+        }
+
+        .foto-principal::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+            height: 40%;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(0, 0, 0, 0.75)
+                );
+
+            z-index: 1;
+        }
+
+        .foto-principal:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 0 45px rgba(229, 9, 20, 0.3),
+                20px 20px 0 rgba(229, 9, 20, 0.08);
+        }
+
+        .foto-principal img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            display: block;
+
+            filter:
+                contrast(1.08)
+                brightness(0.85);
+
+            transition: 0.6s;
+        }
+
+        .foto-principal:hover img {
+            transform: scale(1.05);
+
+            filter:
+                contrast(1.1)
+                brightness(0.95);
+        }
+
+        /* TEXTO DA CAPA */
+
+        .capa-texto {
+            max-width: 580px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .capa-texto small {
+            color: #e50914;
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+        .capa-texto h1 {
+            font-size: 90px;
+
+            line-height: 0.9;
+
+            margin: 20px 0;
+
+            color: #ffffff;
+
+            letter-spacing: -5px;
+
+            text-transform: none;
+
+            text-shadow:
+                0 0 30px rgba(229, 9, 20, 0.12);
+        }
+
+        .capa-texto h2 {
+            font-size: 19px;
+
+            font-weight: normal;
+
+            color: #e50914;
+
+            margin-bottom: 25px;
+
+            letter-spacing: 1px;
+        }
+
+        .capa-texto p {
+            color: #888;
+
+            line-height: 1.9;
+
+            font-size: 15px;
+
+            max-width: 500px;
+        }
+
+        /* CONTEÚDO */
+
+        main {
+            width: 88%;
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 110px 0;
+        }
+
+        .secao {
+            margin-bottom: 130px;
+
+            scroll-margin-top: 100px;
+
+            animation:
+                aparecer 0.8s ease;
+        }
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* TÍTULOS */
+
+        .titulo {
+            margin-bottom: 40px;
+
+            position: relative;
+        }
+
+        .titulo span {
+            color: #e50914;
+
+            font-size: 11px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            font-weight: bold;
+        }
+
+        .titulo h2 {
+            font-size: 42px;
+
+            margin-top: 10px;
+
+            color: #ffffff;
+
+            letter-spacing: -1px;
+        }
+
+        .titulo p {
+            color: #666;
+
+            margin-top: 10px;
+
+            font-size: 14px;
+        }
+
+        /* CARDS */
+
+        .conteudo {
+            background:
+                linear-gradient(
+                    135deg,
+                    #121212,
+                    #0d0d0d
+                );
+
+            border: 1px solid #242424;
+
+            padding: 40px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.4s;
+        }
+
+        .conteudo::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 3px;
+            height: 100%;
+
+            background: #e50914;
+
+            box-shadow:
+                0 0 15px rgba(229, 9, 20, 0.7);
+        }
+
+        .conteudo::after {
+            content: "";
+
+            position: absolute;
+
+            width: 200px;
+            height: 200px;
+
+            right: -100px;
+            bottom: -100px;
+
+            background: rgba(229, 9, 20, 0.04);
+
+            border-radius: 50%;
+
+            filter: blur(20px);
+        }
+
+        .conteudo:hover {
+            border-color: #441014;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .conteudo p {
+            color: #999;
+
+            line-height: 1.9;
+
+            margin-bottom: 18px;
+
+            font-size: 15px;
+        }
+
+        .conteudo h3 {
+            color: #e50914;
+
+            margin-bottom: 12px;
+        }
+
+        /* LISTAS */
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            color: #999;
+
+            padding: 17px 0;
+
+            border-bottom: 1px solid #222;
+
+            transition: 0.3s;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        li::before {
+            content: "/";
+
+            color: #e50914;
+
+            margin-right: 14px;
+
+            font-weight: bold;
+        }
+
+        li:hover {
+            color: #ffffff;
+
+            padding-left: 8px;
+        }
+
+        /* FAVORITOS */
+
+        .favoritos {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .favorito {
+            background:
+                linear-gradient(
+                    145deg,
+                    #131313,
+                    #0d0d0d
+                );
+
+            border: 1px solid #242424;
+
+            padding: 30px;
+
+            min-height: 160px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.4s;
+        }
+
+        .favorito::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 2px;
+
+            background: #e50914;
+
+            transform: scaleX(0);
+
+            transform-origin: left;
+
+            transition: 0.4s;
+        }
+
+        .favorito:hover {
+            transform: translateY(-7px);
+
+            border-color: #551016;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .favorito:hover::before {
+            transform: scaleX(1);
+        }
+
+        .favorito h3 {
+            color: #e50914;
+
+            margin-bottom: 14px;
+
+            font-size: 18px;
+        }
+
+        .favorito p {
+            color: #777;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+        /* FOTO DENTRO DA SEÇÃO */
+
+        .foto-conteudo {
+            width: 100%;
+
+            height: 330px;
+
+            margin-bottom: 30px;
+
+            overflow: hidden;
+
+            border: 1px solid #292929;
+
+            position: relative;
+        }
+
+        .foto-conteudo::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent 50%,
+                    rgba(0, 0, 0, 0.5)
+                );
+        }
+
+        .foto-conteudo img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            filter:
+                brightness(0.75)
+                contrast(1.1);
+
+            transition: 0.6s;
+        }
+
+        .foto-conteudo:hover img {
+            transform: scale(1.04);
+
+            filter:
+                brightness(0.9)
+                contrast(1.1);
+        }
+
+        /* REPRESENTA */
+
+        .representa {
+            min-height: 260px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 40px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(130, 0, 0, 0.2),
+                    transparent 60%
+                ),
+                linear-gradient(
+                    135deg,
+                    #170303,
+                    #0c0c0c
+                );
+
+            border: 1px solid #441010;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .representa::before {
+            content: "×";
+
+            position: absolute;
+
+            font-size: 260px;
+
+            color:
+                rgba(229, 9, 20, 0.035);
+
+            right: -10px;
+
+            bottom: -100px;
+        }
+
+        .representa h3 {
+            font-size: 40px;
+
+            color: #e50914;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 0 20px rgba(229, 9, 20, 0.25);
+        }
+
+        .representa p {
+            color: #888;
+
+            max-width: 600px;
+
+            line-height: 1.7;
+        }
+
+        /* VIBE */
+
+        .vibe {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+        .vibe-item {
+            padding: 35px 15px;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    #141414,
+                    #0c0c0c
+                );
+
+            border: 1px solid #242424;
+
+            text-align: center;
+
+            transition: 0.4s;
+
+            position: relative;
+        }
+
+        .vibe-item:hover {
+            transform: translateY(-6px);
+
+            border-color: #681016;
+
+            box-shadow:
+                0 10px 30px
+                rgba(229, 9, 20, 0.08);
+        }
+
+        .vibe-item h3 {
+            color: #ffffff;
+
+            font-size: 15px;
+
+            margin-bottom: 10px;
+
+            letter-spacing: 1px;
+        }
+
+        .vibe-item p {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        /* BOTÃO */
+
+        .voltar {
+            text-align: center;
+
+            margin-top: 80px;
+        }
+
+        .botao {
+            display: inline-block;
+
+            padding: 16px 35px;
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e50914,
+                    #a0060d
+                );
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+
+            border: 1px solid #e50914;
+
+            box-shadow:
+                0 0 20px
+                rgba(229, 9, 20, 0.15);
+
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 30px
+                rgba(229, 9, 20, 0.35);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff101c,
+                    #b3070e
+                );
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 55px 20px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(100, 0, 0, 0.08),
+                    transparent 50%
+                ),
+                #060606;
+
+            border-top:
+                1px solid #241010;
+
+            text-align: center;
+        }
+
+        footer h3 {
+            color: #e50914;
+
+            letter-spacing: 3px;
+
+            text-transform: none;
+
+            font-size: 20px;
+
+            text-shadow:
+                0 0 15px
+                rgba(229, 9, 20, 0.25);
+        }
+
+        footer p {
+            color: #555;
+
+            margin-top: 9px;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            .capa {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 55px;
+            }
+
+            .capa-texto p {
+                margin: auto;
+            }
+
+            .capa-texto h1 {
+                font-size: 70px;
+            }
+
+            .favoritos {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .vibe {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+
+                gap: 18px;
+
+                padding: 18px 5%;
+            }
+
+            nav {
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                gap: 17px;
+            }
+
+            .capa {
+                padding: 65px 7%;
+
+                min-height: auto;
+            }
+
+            .foto-principal {
+                width: 260px;
+
+                height: 340px;
+            }
+
+            .capa-texto h1 {
+                font-size: 55px;
+
+                letter-spacing: -3px;
+            }
+
+            .capa-texto h2 {
+                font-size: 17px;
+            }
+
+            main {
+                width: 90%;
+
+                padding: 75px 0;
+            }
+
+            .secao {
+                margin-bottom: 90px;
+            }
+
+            .titulo h2 {
+                font-size: 32px;
+            }
+
+            .conteudo {
+                padding: 28px 25px;
+            }
+
+            .favoritos,
+            .vibe {
+                grid-template-columns: 1fr;
+            }
+
+            .foto-conteudo {
+                height: 260px;
+            }
+
+            .representa h3 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- MENU -->
+
+    <header>
+
+        <div class="logo">
+
+            <h1>Kety</h1>
+
+            <p>Entre Nós</p>
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Início
+            </a>
+
+            <a href="#quem-sou">
+                Sobre mim
+            </a>
+
+            <a href="#favoritos">
+                Favoritos
+            </a>
+
+            <a href="#vibe">
+                Vibe
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CAPA -->
+
+    <section class="capa">
+
+        <div class="foto-principal">
+
+            <img
+                src="kety.jpeg"
+                alt="Foto da Kety"
+            >
+
+        </div>
+
+
+        <div class="capa-texto">
+
+            <small>
+                entre nós / 05
+            </small>
+
+            <h1>
+                Kety
+            </h1>
+
+            <h2>
+                sobre mim
+            </h2>
+
+            <p>
+                Aqui você vai encontrar um pouco da minha
+                personalidade, dos meus gostos, das coisas
+                que gosto de fazer e das coisas que fazem
+                parte de quem eu sou.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <main>
+
+
+        <!-- 01 -->
+
+        <section
+            class="secao"
+            id="quem-sou"
+        >
+
+            <div class="titulo">
+
+                <span>
+                    01 / sobre mim
+                </span>
+
+                <h2>
+                    Quem sou eu?
+                </h2>
+
+                <p>
+                    Um pouco da minha personalidade.
+                </p>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <p>
+                    Meu nome é Kety. Sou uma pessoa bem extrovertida, companheira, determinada,
+                    inteligente e ansiosa.
+                </p>
+
+                <p>
+                    Algumas características minhas são curiosa, comunicativa, organizada,
+                    detalhista, persistente e gosto de fazer as coisas do meu jeito.
+                </p>
+
+                <p>
+                    Uma curiosidade sobre mim é que eu não gosto de comidas que normalmente
+                    "todo mundo" gosta como: hambúrguer, hotdog e strogonoff.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    02 / tempo livre
+                </span>
+
+                <h2>
+                    Meus hobbies
+                </h2>
+
+                <p>
+                    Coisas que gosto de fazer.
+                </p>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <ul>
+
+                    <li>Assistir séries</li>
+
+                    <li>Ouvir música</li>
+
+                    <li>Jogar videogame</li>
+
+                    <li>Passar tempo com família e amigos</li>
+
+                    <li>Cozinhar</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03 -->
+
+        <section
+            class="secao"
+            id="favoritos"
+        >
+
+            <div class="titulo">
+
+                <span>
+                    03 / favoritos
+                </span>
+
+                <h2>
+                    Meus favoritos
+                </h2>
+
+                <p>
+                    Algumas coisas que fazem parte dos meus gostos.
+                </p>
+
+            </div>
+
+
+            <div class="favoritos">
+
+                <div class="favorito">
+
+                    <h3>
+                        Música
+                    </h3>
+
+                    <p>
+                        A Última Dança - Matuê
+                    </p>
+
+                </div>
+
+
+                <div class="favorito">
+
+                    <h3>
+                        Filmes
+                    </h3>
+
+                    <p>
+                        Invocação do Mal 2
+                    </p>
+
+                </div>
+
+
+                <div class="favorito">
+
+                    <h3>
+                        Séries
+                    </h3>
+
+                    <p>
+                        Brooklyn 99
+                    </p>
+
+                </div>
+
+
+                <div class="favorito">
+
+                    <h3>
+                        Livros
+                    </h3>
+
+                    <p>
+                        É Assim que Acaba - Colleen Hoover
+                    </p>
+
+                </div>
+
+
+                <div class="favorito">
+
+                    <h3>
+                        Comidas
+                    </h3>
+
+                    <p>
+                        Pizza de frango com catupiry
+                    </p>
+
+                </div>
+
+
+                <div class="favorito">
+
+                    <h3>
+                        Cores
+                    </h3>
+
+                    <p>
+                        Azul
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    04 / detalhes
+                </span>
+
+                <h2>
+                    Pequenas coisas que amo
+                </h2>
+
+                <p>
+                    Coisas simples que deixam meu dia melhor.
+                </p>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <ul>
+
+                    <li>
+                        Viajar
+                    </li>
+
+                    <li>
+                        Chocolate
+                    </li>
+
+                    <li>
+                        Coca-Cola
+                    </li>
+
+                    <li>
+                        McChicken
+                    </li>
+
+                    <li>
+                        Passeios em família
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    05 / identidade
+                </span>
+
+                <h2>
+                    Uma coisa que me representa
+                </h2>
+
+            </div>
+
+
+            <div class="representa">
+
+                <div>
+
+                    <h3>
+                        Música
+                    </h3>
+
+                    <p>
+                        A música me representa porque combina com meus sentimentos
+                        e com diferentes momentos da minha vida. Muitas vezes,
+                        me identifico com as letras e emoções que ela transmite.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06 -->
+
+        <section
+            class="secao"
+            id="vibe"
+        >
+
+            <div class="titulo">
+
+                <span>
+                    06 / estética
+                </span>
+
+                <h2>
+                    Minha estética e vibe
+                </h2>
+
+                <p>
+                    O estilo que combina comigo.
+                </p>
+
+            </div>
+
+
+            <div class="vibe">
+
+                <div class="vibe-item">
+
+                    <h3>
+                        Cor
+                    </h3>
+
+                    <p>
+                        Preto
+                    </p>
+
+                </div>
+
+
+                <div class="vibe-item">
+
+                    <h3>
+                        Estilo
+                    </h3>
+
+                    <p>
+                        Streetwear
+                    </p>
+
+                </div>
+
+
+                <div class="vibe-item">
+
+                    <h3>
+                        Música
+                    </h3>
+
+                    <p>
+                        Trap/Rap
+                    </p>
+
+                </div>
+
+
+                <div class="vibe-item">
+
+                    <h3>
+                        Referência
+                    </h3>
+
+                    <p>
+                        Artistas que me inspiram
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    07 / futuro
+                </span>
+
+                <h2>
+                    Coisas que quero experimentar
+                </h2>
+
+                <p>
+                    Coisas que ainda quero fazer.
+                </p>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <ul>
+
+                    <li>
+                        Conhecer a Itália
+                    </li>
+
+                    <li>
+                        Aprender a dirigir
+                    </li>
+
+                    <li>
+                        Pular de paraquedas
+                    </li>
+
+                    <li>
+                        Andar de balão
+                    </li>
+
+                    <li>
+                        Viajar o mundo
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    08 / personalidade
+                </span>
+
+                <h2>
+                    Meu jeito de ser
+                </h2>
+
+                <p>
+                    Um pouco mais sobre minha personalidade.
+                </p>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <p>
+                    Sou uma pessoa que gosta de estar perto das pessoas que amo,
+                    aproveitar os momentos e fazer as coisas do meu jeito.
+                </p>
+
+                <p>
+                    Gosto de conhecer coisas novas, tenho meus próprios gostos
+                    e valorizo muito os momentos com minha família e meus amigos.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 09 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    09 / nós
+                </span>
+
+                <h2>
+                    Por que gosto de fazer parte do grupo?
+                </h2>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <p>
+                    Fazer parte desse grupo significa estar ao lado de pessoas
+                    com quem posso compartilhar momentos, conversar e me divertir.
+                </p>
+
+                <p>
+                    Gosto de estar com elas porque cada uma tem uma personalidade
+                    diferente, e juntas conseguimos criar momentos especiais.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 10 -->
+
+        <section class="secao">
+
+            <div class="titulo">
+
+                <span>
+                    10 / referências
+                </span>
+
+                <h2>
+                    Coisas que eu me inspiro
+                </h2>
+
+                <p>
+                    Pessoas, lugares, músicas, arte e momentos.
+                </p>
+
+            </div>
+
+
+            <div class="conteudo">
+
+                <div class="foto-conteudo">
+
+                    <img
+                        src="matue.jpg"
+                        alt="Matuê"
+                    >
+
+                </div>
+
+
+                <p>
+                    Uma das minhas inspirações é o Matuê,
+                    principalmente pela sua música e pelo seu estilo.
+                </p>
+
+                <p>
+                    Também gosto de me inspirar em músicas, artistas,
+                    lugares e momentos que combinam com minha personalidade.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTÃO -->
+
+        <div class="voltar">
+
+            <a
+                href="#quem-sou"
+                class="botao"
+            >
+                Voltar para o início
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <h3>
+            Kety
+        </h3>
+
+        <p>
+            Entre Nós
+        </p>
+
+        <p>
+            2026
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

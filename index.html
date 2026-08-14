@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entre Nós</title>
+
+    <link rel="icon" type="image/png" href="flavicon.png">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8fb;
+            color: #4d3d44;
+        }
+
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ead5dd;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo h1 {
+            color: #b95d7d;
+            font-size: 28px;
+        }
+
+        .logo p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b95d7d;
+        }
+
+        /* INÍCIO */
+
+        .inicio {
+            min-height: 550px;
+            padding: 70px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background-color: #fff0f5;
+        }
+
+        .inicio-texto {
+            max-width: 600px;
+        }
+
+        .inicio-texto h2 {
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #49383f;
+        }
+
+        .inicio-texto p {
+            font-size: 18px;
+            color: #6d5b63;
+            margin-bottom: 30px;
+        }
+
+        .botao {
+            display: inline-block;
+            background-color: #b95d7d;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        .botao:hover {
+            background-color: #9f4c69;
+        }
+
+        /* FOTO DO GRUPO */
+
+        .imagem-inicio {
+            width: 420px;
+            max-width: 45%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .imagem-inicio img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        /* TÍTULOS */
+
+        .titulo {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .titulo h2 {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .titulo p {
+            color: #777;
+        }
+
+        /* INTEGRANTES */
+
+        #integrantes {
+            padding: 80px 7%;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #ead5dd;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .foto {
+            width: 130px;
+            height: 150px;
+            margin: 0 auto 18px;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #f4dce5;
+        }
+
+        .foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            color: #b95d7d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* TEMAS */
+
+        #temas {
+            padding: 80px 8%;
+            background-color: #fff0f5;
+        }
+
+        .temas {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .tema {
+            background-color: white;
+            padding: 25px;
+            min-height: 170px;
+            border-radius: 15px;
+            border: 1px solid #ead5dd;
+        }
+
+        .tema h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .tema p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* SOBRE O GRUPO */
+
+        #grupo {
+            padding: 90px 10%;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .grupo-texto {
+            max-width: 750px;
+        }
+
+        .grupo-texto h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .grupo-texto p {
+            color: #6d5b63;
+            margin-bottom: 12px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            background-color: #49383f;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            color: #ddd;
+            margin-top: 8px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1100px) {
+
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .temas {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .imagem-inicio {
+                width: 380px;
+            }
+
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 750px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .inicio {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 7%;
+            }
+
+            .inicio-texto h2 {
+                font-size: 36px;
+            }
+
+            .imagem-inicio {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .temas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* CELULAR PEQUENO */
+
+        @media (max-width: 500px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .temas {
+                grid-template-columns: 1fr;
+            }
+
+            .inicio-texto h2 {
+                font-size: 30px;
+            }
+
+            .imagem-inicio {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+    <header>
+        
+
+        <div class="logo">
+
+            <h1>Entre Nós</h1>
+
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Início
+            </a>
+
+            <a href="#integrantes">
+                Integrantes
+            </a>
+
+            <a href="#temas">
+                Temas
+            </a>
+
+            <a href="#grupo">
+                Sobre o grupo
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- INÍCIO -->
+
+        <section class="inicio">
+
+            <div class="inicio-texto">
+
+                <h2>
+                    Conheça um pouco sobre nós
+                </h2>
+
+                <p>
+                    Este site foi criado para apresentar um pouco
+                    da personalidade, dos gostos, das histórias e
+                    das coisas que fazem parte da vida de cada uma.
+                </p>
+
+                <a href="#integrantes" class="botao">
+                    Conhecer as integrantes
+                </a>
+
+            </div>
+
+
+            <div class="imagem-inicio">
+
+                <img src="grupo.jpeg" alt="Foto do grupo">
+
+            </div>
+
+        </section>
+
+
+        <!-- INTEGRANTES -->
+
+        <section id="integrantes">
+
+            <div class="titulo">
+
+                <h2>
+                    Integrantes
+                </h2>
+
+                <p>
+                </p>
+
+            </div>
+
+
+            <div class="cards">
+
+
+                <div class="card">
+
+                    <div class="foto">
+
+                        <img src="vitoria.jpeg" alt="Foto da Vitória">
+
+                    </div>
+
+                    <h3>
+                        Vitória
+                    </h3>
+
+                    <p>
+                        Conheça um pouco sobre a Vitória.
+                    </p>
+
+                    <a href="vitoria.html">
+                        Ver página
+                    </a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="foto">
+
+                        <img src="livia.jpeg" alt="Foto da Lívia">
+
+                    </div>
+
+                    <h3>
+                        Lívia
+                    </h3>
+
+                    <p>
+                        Conheça um pouco sobre a Lívia.
+                    </p>
+
+                    <a href="livia.html">
+                        Ver página
+                    </a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="foto">
+
+                        <img src="bella.jpg" alt="Foto da Bella">
+
+                    </div>
+
+                    <h3>
+                        Bella
+                    </h3>
+
+                    <p>
+                        Conheça um pouco sobre a Bella.
+                    </p>
+
+                    <a href="bella.html">
+                        Ver página
+                    </a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="foto">
+
+                        <img src="luiza.jpg" alt="Foto da Luiza">
+
+                    </div>
+
+                    <h3>
+                        Luiza
+                    </h3>
+
+                    <p>
+                        Conheça um pouco sobre a Luiza.
+                    </p>
+
+                    <a href="luiza.html">
+                        Ver página
+                    </a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="foto">
+
+                        <img src="kety.jpeg" alt="Foto da Kety">
+
+                    </div>
+
+                    <h3>
+                        Kety
+                    </h3>
+
+                    <p>
+                        Conheça um pouco sobre a Kety.
+                    </p>
+
+                    <a href="kety.html">
+                        Ver página
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEMAS -->
+
+        <section id="temas">
+
+            <div class="titulo">
+
+                <h2>
+                    Sobre o que vamos falar
+                </h2>
+
+                <p>
+                    Em cada página vamos mostrar um pouco
+                    mais sobre nossas personalidades.
+                </p>
+
+            </div>
+
+
+            <div class="temas">
+
+
+                <div class="tema">
+
+                    <h3>
+                        Quem sou eu?
+                    </h3>
+
+                    <p>
+                        Uma apresentação sobre cada integrante,
+                        sua personalidade e algumas curiosidades.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Meus hobbies
+                    </h3>
+
+                    <p>
+                        Coisas que gostamos de fazer no tempo livre.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Meus favoritos
+                    </h3>
+
+                    <p>
+                        Músicas, filmes, séries, livros, jogos,
+                        comidas e outras coisas favoritas.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Pequenas coisas que amo
+                    </h3>
+
+                    <p>
+                        Pequenos detalhes, manias e coisas
+                        que deixam nosso dia melhor.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Uma coisa que me representa
+                    </h3>
+
+                    <p>
+                        Algo que tenha relação com nossa
+                        personalidade.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Minha estética e vibe
+                    </h3>
+
+                    <p>
+                        Estilos, cores, referências e coisas
+                        que combinam com cada uma.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Coisas que quero experimentar
+                    </h3>
+
+                    <p>
+                        Lugares, hobbies e experiências
+                        que queremos conhecer.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Uma história minha
+                    </h3>
+
+                    <p>
+                        Uma lembrança especial, engraçada
+                        ou importante.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Nosso grupo
+                    </h3>
+
+                    <p>
+                        O que significa fazer parte do grupo
+                        e estar junto das outras integrantes.
+                    </p>
+
+                </div>
+
+
+                <div class="tema">
+
+                    <h3>
+                        Minhas inspirações
+                    </h3>
+
+                    <p>
+                        Pessoas, lugares, músicas, arte,
+                        natureza e momentos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE O GRUPO -->
+
+        <section id="grupo">
+
+            <div class="grupo-texto">
+
+                <h2>
+                    Sobre o grupo
+                </h2>
+
+                <p>
+                    Somos cinco pessoas com personalidades,
+                    gostos e histórias diferentes.
+                </p>
+
+                <p>
+                    A ideia deste site é mostrar um pouco
+                    de cada uma e também registrar algumas
+                    coisas que temos em comum.
+                </p>
+
+                <p>
+                    Cada página foi feita para apresentar
+                    uma parte diferente de quem somos.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <h3>
+            Entre Nós
+        </h3>
+
+        <p>
+            Projeto desenvolvido pelo nosso grupo.
+        </p>
+
+        <p>
+            2026
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
