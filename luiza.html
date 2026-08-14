@@ -1,155 +1,757 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pagina</title>
-  <link rel="stylesheet" href="css/luiza.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página da Luiza</title>
+
+    <link rel="stylesheet" href="css/luiza.css">
 </head>
-<header class="header">
-  <div class="container">
-    <a href="#cards" class="logo">loiza</a>
 
-    <nav class="nav">
-      <a href="#">Início</a>
-      <a href="#">Sobre</a>
-      <a href="#">Serviços</a>
-      <a href="#">Contato</a>
-    </nav>
-  </div>
-</header>
 <body>
-<main class="main">
-  <section class="hero">
-    <div class="hero-text">
-      <h1>luiza</h1>
-      <p>
-        Meu nome é Luiza, tenho 17 anos, conheça mais sobre mim!
-      </p>
-      <button class="btn btn-primary" href="#cards" role="button">Link</a>
-    </div>
 
-    <div class="hero-image">
-      <img src="img/fotoavpaulisy.jpg" alt="Imagem principal">
-    </div>
-  </section>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
 
-  <section class="cards">
-    <div class="card">
-      <h2>Card 1</h2>
-      <p>Uma pequena descrição sobre este conteúdo.</p>
-    </div>
+            <a href="#cards" class="logo">Luiza</a>
 
-    <div class="card">
-      <h2>Card 2</h2>
-      <p>Uma pequena descrição sobre este conteúdo.</p>
-    </div>
+            <nav class="nav">
+                <a href="#">Início</a>
+                <a href="#">Sobre</a>
+                <a href="#">Serviços</a>
+                <a href="#">Contato</a>
+            </nav>
 
-    <div class="card">
-      <h2>Card 3</h2>
-      <p>Uma pequena descrição sobre este conteúdo.</p>
-    </div>
-
-    <div class="card">
-      <h2>Card 4</h2>
-      <p>Uma pequena descrição sobre este conteúdo.</p>
-    </div>
-  </section>
-</main>
-<section class="carousel">
-  <div class="carousel-container">
-
-    <div class="slide active">
-      <img src="img/foto1.jpg" alt="Imagem 1">
-      <div class="slide-content">
-        <h2>Primeiro slide</h2>
-        <p>Uma descrição simples para o primeiro conteúdo.</p>
-      </div>
-    </div>
-
-    <div class="slide">
-      <img src="img/fotocomputador.jpg" alt="Imagem 2">
-      <div class="slide-content">
-        <h2>Segundo slide</h2>
-        <p>Uma descrição simples para o segundo conteúdo.</p>
-      </div>
-    </div>
-
-    <div class="slide">
-      <img src="img/foto2.webp" alt="Imagem 3">
-      <div class="slide-content">
-        <h2>Terceiro slide</h2>
-        <p>Uma descrição simples para o terceiro conteúdo.</p>
-      </div>
-    </div>
-
-    <button class="prev" onclick="mudarSlide(-1)">❮</button>
-    <button class="next" onclick="mudarSlide(1)">❯</button>
-
-  </div>
-
-  <div class="bolinhas">
-    <span onclick="slideAtual(0)"></span>
-    <span onclick="slideAtual(1)"></span>
-    <span onclick="slideAtual(2)"></span>
-  </div>
-</section>
+        </div>
+    </header>
 
 
+    <main class="main">
 
-  <script>
-  let slide = 0;
+        <!-- PARTE PRINCIPAL -->
+        <section class="hero">
 
-  const slides = document.querySelectorAll(".slide");
-  const bolinhas = document.querySelectorAll(".bolinhas span");
+            <div class="hero-text">
 
-  function mostrarSlide(numero) {
-    slides.forEach((item) => {
-      item.classList.remove("active");
-    });
+                <h1>Conheça o que mais gosto!</h1>
 
-    bolinhas.forEach((item) => {
-      item.style.background = "#ccc";
-    });
+                <p>
+                    Meu nome é Luiza, tenho 17 anos,
+                    conheça mais sobre minhas coisas favoritas!
+                </p>
 
-    slides[numero].classList.add("active");
-    bolinhas[numero].style.background = "#555";
-  }
+    
+            </div>
 
-  function mudarSlide(direcao) {
-    slide += direcao;
 
-    if (slide >= slides.length) {
-      slide = 0;
-    }
+            <div class="hero-image">
 
-    if (slide < 0) {
-      slide = slides.length - 1;
-    }
+                <img
+                    src="img/fotoavpaulisy.jpg"
+                    alt="Imagem principal"
+                >
 
-    mostrarSlide(slide);
-  }
+            </div>
 
-  function slideAtual(numero) {
-    slide = numero;
-    mostrarSlide(slide);
-  }
+        </section>
 
-  mostrarSlide(0);
-</script>
+
+        <!-- =========================
+             CARDS
+        ========================== -->
+
+        <section class="cards" id="cards">
+
+            <!-- CARD 1 -->
+            <div class="card">
+
+                <h2>Gosto Musical</h2>
+
+                <p>
+                    Conheça mais sobre meus gêneros
+                    e músicas favoritas!
+                </p>
+
+                <button onclick="abrirModal('modal1')">
+                    Ver mais
+                </button>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+            <div class="card">
+
+                <h2>Filmes</h2>
+
+                <p>
+                    Conheça mais sobre os meus
+                    filmes prediletos!
+                </p>
+
+                <button onclick="abrirModal('modal2')">
+                    Ver mais
+                </button>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div class="card">
+
+                <h2>Livros Recentes</h2>
+
+                <p>
+                    alguns dos livros que li recentemente
+                </p>
+
+                <button onclick="abrirModal('modal3')">
+                    Ver mais
+                </button>
+
+            </div>
+
+
+            <!-- CARD 4 -->
+            <div class="card">
+
+                <h2>atores favoritos</h2>
+
+                <p>
+                    dois atores que entregam super
+                </p>
+
+                <button onclick="abrirModal('modal4')">
+                    Ver mais
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             MODAL 1 - MÚSICA
+        ====================================================== -->
+
+        <div id="modal1" class="modal">
+
+            <div class="modal-content">
+
+                <span
+                    class="fechar"
+                    onclick="fecharModal('modal1')"
+                >
+                    &times;
+                </span>
+
+
+                <h2>Gosto Musical!</h2>
+
+                <p class="descricao-modal">
+                    Um dos meus hobbies favoritos com certeza
+                    é escutar música. Conheça mais sobre
+                    minhas músicas preferidas:
+                </p>
+
+
+                <!-- 4 FOTOS -->
+
+                <div class="modal-fotos">
+
+                    <img
+                        src="img/blade.jpg"
+                        alt="Blade"
+                    >
+
+                    <img
+                        src="img/miss.jpg"
+                        alt="Miss"
+                    >
+
+                    <img
+                        src="img/beatles.jpg"
+                        alt="Beatles"
+                    >
+
+                    <img
+                        src="img/crystal.jpg"
+                        alt="Crystal"
+                    >
+
+                </div>
+
+
+                <!-- 4 TÓPICOS -->
+
+                <div class="modal-topicos">
+
+                    <div class="topico">
+
+                        <h3>Fogo-Fátuo</h3>
+
+                        <p>
+                            Música da Lupe de Lupe.
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>The Bridge</h3>
+
+                        <p>
+                            Música de Thy Light.
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>Chains of Depression</h3>
+
+                        <p>
+                            Música de Happy Days.
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>Homem</h3>
+
+                        <p>
+                            Música da Lupe de Lupe.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <a
+                    href="https://open.spotify.com/user/31ht4dr6mh2vvixgcdhcrlmtjyta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="botao-externo"
+                >
+                    Meu perfil Spotify!
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MODAL 2 - FILMES
+        ====================================================== -->
+
+        <div id="modal2" class="modal">
+
+            <div class="modal-content">
+
+                <span
+                    class="fechar"
+                    onclick="fecharModal('modal2')"
+                >
+                    &times;
+                </span>
+
+
+                <h2>Filmes favoritos!</h2>
+
+                <p class="descricao-modal">
+                    Alguns dos filmes que mais gosto
+                    e que marcaram minha experiência.
+                </p>
+
+
+                <!-- 4 FOTOS -->
+
+                <div class="modal-fotos">
+
+                    <img
+                        src="img/mom.jpg"
+                        alt="Mother!"
+                    >
+
+                    <img
+                        src="img/pink.jpg"
+                        alt="Pink Flamingos"
+                    >
+
+                    <img
+                        src="img/what.jpg"
+                        alt="What Did Jack Do?"
+                    >
+
+                    <img
+                        src="img/substancia.jpg"
+                        alt="A Substância"
+                    >
+
+                </div>
+
+
+                <!-- 4 TÓPICOS -->
+
+                <div class="modal-topicos">
+
+                    <div class="topico">
+
+                        <h3>Mother!</h3>
+
+                        <p>
+                            Meu top 1. Adoro filmes com
+                            metáforas bizarras.
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>Pink Flamingos</h3>
+
+                        <p>
+                            Um dos meus favoritos pela
+                            atuação da Drag Divine.
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>What Did Jack Do?</h3>
+
+                        <p>
+                            Curta-metragem disponível na
+                            Netflix que mexeu comigo!
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>A Substância</h3>
+
+                        <p>
+                            Sempre que tenho oportunidade
+                            de assistir com minhas amigas,
+                            faço pipoca!
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <a
+                    href="https://letterboxd.com/luuyx/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="botao-externo"
+                >
+                    Meu perfil Letterboxd!
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MODAL 3 - PROJETOS
+        ====================================================== -->
+
+        <div id="modal3" class="modal">
+
+            <div class="modal-content">
+
+                <span
+                    class="fechar"
+                    onclick="fecharModal('modal3')"
+                >
+                    &times;
+                </span>
+
+
+                <h2>Livros recentes</h2>
+
+                <p class="descricao-modal">
+                    Alguns dos livros que li recentemente:
+                </p>
+
+
+                <!-- 4 FOTOS -->
+
+                <div class="modal-fotos">
+
+                    <img
+                        src="img/frank.jpg"
+                        alt="Projeto 1"
+                    >
+
+                    <img
+                        src="img/dracula.jpg"
+                        alt="Computador"
+                    >
+
+                    <img
+                        src="img/vida.jpg"
+                        alt="Projeto 2"
+                    >
+
+                    <img
+                        src="img/morte.jpg"
+                        alt="Projeto 3"
+                    >
+
+                </div>
+
+
+                <!-- 4 TÓPICOS -->
+
+                <div class="modal-topicos">
+
+                    <div class="topico">
+
+                        <h3>Frankstein</h3>
+
+                        <p>
+                            Meu livro favorito da vida, simplesmente perfeito
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>dracula</h3>
+
+                        <p>
+                           conto gotico classico
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>Uma vida pequena</h3>
+
+                        <p>
+                            livro enorme, historia triste
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>A morte de Ivan Illitch</h3>
+
+                        <p>
+                            curtinho e filosofico, li em algumas horas
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+              
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MODAL 4 - SOBRE MIM
+        ====================================================== -->
+
+        <div id="modal4" class="modal">
+
+            <div class="modal-content">
+
+                <span
+                    class="fechar"
+                    onclick="fecharModal('modal4')"
+                >
+                    &times;
+                </span>
+
+
+                <h2>Atores Prediletos</h2>
+
+                <p class="descricao-modal">
+                    meus dois atores favoritos
+                </p>
+
+
+                <!-- 4 FOTOS -->
+
+                <div class="modal-fotos">
+
+                    <img
+                        src="img/willem.jpg"
+                        alt="Foto pessoal"
+                    >
+
+                    <img
+                        src="img/demi.jpg"
+                        alt="Foto pessoal"
+                    >
+
+                
+
+                </div>
+
+
+                <!-- 4 TÓPICOS -->
+
+                <div class="modal-topicos">
+
+                    <div class="topico">
+
+                        <h3>willem dafoe</h3>
+
+                        <p>
+                            simplesmente o ator mais original!
+                        </p>
+
+                    </div>
+
+
+                    <div class="topico">
+
+                        <h3>demi moore</h3>
+
+                        <p>
+                           simplesmente nao acredito que ela nao ganhou o oscar!
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         CARROSSEL
+    ====================================================== -->
+
+    <section class="carousel">
+
+        <div class="carousel-container">
+
+            <div class="slide active">
+
+                <img
+                    src="img/foto1.jpg"
+                    alt="Imagem 1"
+                >
+
+              
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="img/fotoeu.PNG"
+                    alt="Imagem 2"
+                >
+
+               
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="img/eu.PNG"
+                    alt="Imagem 3"
+                >
+
+              
+
+            </div>
+
+
+            <button
+                class="prev"
+                onclick="mudarSlide(-1)"
+            >
+                ❮
+            </button>
+
+            <button
+                class="next"
+                onclick="mudarSlide(1)"
+            >
+                ❯
+            </button>
+
+        </div>
+
+
+        <div class="bolinhas">
+
+            <span onclick="slideAtual(0)"></span>
+            <span onclick="slideAtual(1)"></span>
+            <span onclick="slideAtual(2)"></span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* ABRIR MODAL */
+
+        function abrirModal(id) {
+
+            document.getElementById(id).style.display = "flex";
+
+        }
+
+
+        /* FECHAR MODAL */
+
+        function fecharModal(id) {
+
+            document.getElementById(id).style.display = "none";
+
+        }
+
+
+        /* FECHAR CLICANDO FORA */
+
+        window.onclick = function(event) {
+
+            if (event.target.classList.contains("modal")) {
+
+                event.target.style.display = "none";
+
+            }
+
+        };
+
+
+        /* =========================
+           CARROSSEL
+        ========================== */
+
+        let slide = 0;
+
+        const slides = document.querySelectorAll(".slide");
+
+        const bolinhas =
+            document.querySelectorAll(".bolinhas span");
+
+
+        function mostrarSlide(numero) {
+
+            slides.forEach(function(item) {
+
+                item.classList.remove("active");
+
+            });
+
+
+            bolinhas.forEach(function(item) {
+
+                item.style.background = "#ccc";
+
+            });
+
+
+            slides[numero].classList.add("active");
+
+            bolinhas[numero].style.background = "#555";
+
+        }
+
+
+        function mudarSlide(direcao) {
+
+            slide += direcao;
+
+
+            if (slide >= slides.length) {
+
+                slide = 0;
+
+            }
+
+
+            if (slide < 0) {
+
+                slide = slides.length - 1;
+
+            }
+
+
+            mostrarSlide(slide);
+
+        }
+
+
+        function slideAtual(numero) {
+
+            slide = numero;
+
+            mostrarSlide(slide);
+
+        }
+
+
+        mostrarSlide(0);
+
+    </script>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 MinhaMarca. Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </footer>
 
 </body>
-<footer class="footer">
-  <div class="container">
-    <p>
-
-
-
-
-
-      © 2026 MinhaMarca. Todos os direitos reservados.</p>
-  </div>
-</footer>
 
 </html>
